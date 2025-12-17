@@ -1,0 +1,198 @@
+/* Base overrides: Remove fixed widths preventing responsiveness */
+
+body {
+  min-width: 0 !important;
+}
+
+.container {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 1200px;
+}
+
+/* Portrait orientation on mobile: Stack columns vertically */
+
+@media screen and (max-width: 767px) and (orientation: portrait) {
+  /* Text columns: stack vertically */
+  .old-e,
+  .mod-e,
+  .old-e-contd,
+  .mod-e-contd {
+    display: block;
+    float: none;
+    width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+    text-indent: 0;
+  }
+
+  /* Visual separator between OE and ME */
+  .old-e,
+  .old-e-contd {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Column headers: center and reduce padding */
+  .meta-stuff-left,
+  .meta-stuff-right {
+    padding-left: 0;
+    padding-right: 0;
+    display: block;
+    width: 100%;
+  }
+
+  /* Sentence container: clear floats */
+  .sentence {
+    overflow: visible;
+  }
+
+  .sentence::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  /* Index page splash */
+  .splash-container {
+    height: auto;
+    min-height: 200px;
+    padding: 20px 10px;
+  }
+
+  .splash-title {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  /* Glossary sidebar: collapse to horizontal */
+  .glossary-side-nav {
+    position: static;
+    margin-bottom: 20px;
+  }
+
+  .glossary-side-nav li {
+    display: inline-block;
+  }
+
+  .glossary-side-nav li a {
+    width: auto;
+    padding: 5px 8px;
+  }
+
+  /* Footnotes: reduce indent */
+  .footnote {
+    margin-left: 15px;
+    text-indent: -15px;
+  }
+
+  /* Verse: reduce padding */
+  .verse {
+    padding-left: 25px;
+  }
+}
+
+/* Landscape mobile and tablet: Side-by-side columns */
+
+@media screen and (min-width: 768px),
+  screen and (orientation: landscape) and (min-width: 480px) {
+  /* Maintain side-by-side with responsive widths */
+  .old-e,
+  .mod-e,
+  .old-e-contd,
+  .mod-e-contd {
+    width: 48%;
+    padding-left: 1%;
+  }
+
+  .old-e,
+  .old-e-contd {
+    float: left;
+  }
+
+  .mod-e,
+  .mod-e-contd {
+    float: right;
+  }
+
+  /* Column headers: reduce padding */
+  .meta-stuff-left,
+  .meta-stuff-right {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Navbar mobile collapse */
+
+@media screen and (max-width: 767px) {
+  /* Hide nav links by default on mobile */
+  .navbar-nav {
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Show when navbar-open class is present */
+  .navbar.navbar-open .navbar-nav {
+    display: block;
+  }
+
+  .navbar.navbar-open .navbar-nav.navbar-right {
+    float: none;
+  }
+
+  .navbar.navbar-open .navbar-nav > li {
+    display: block;
+    float: none;
+  }
+
+  .navbar.navbar-open .navbar-nav > li > a {
+    padding: 10px 15px;
+    border-bottom: 1px solid #e7e7e7;
+  }
+
+  /* Hamburger button */
+  .navbar-toggle {
+    display: block;
+    float: right;
+    padding: 9px 10px;
+    margin-top: 8px;
+    margin-right: 15px;
+    margin-bottom: 8px;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .navbar-toggle:hover,
+  .navbar-toggle:focus {
+    background-color: #ddd;
+  }
+
+  .navbar-toggle .icon-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #888;
+    border-radius: 1px;
+  }
+
+  .navbar-toggle .icon-bar + .icon-bar {
+    margin-top: 4px;
+  }
+
+  /* Navbar header for toggle button */
+  .navbar-header {
+    float: none;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .navbar-toggle {
+    display: none;
+  }
+}
